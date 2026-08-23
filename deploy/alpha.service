@@ -1,0 +1,24 @@
+[Unit]
+Description=Project Alpha Trading Bot
+After=network.target
+
+[Service]
+Type=simple
+User=alpha
+WorkingDirectory=/home/alpha/project-alpha
+EnvironmentFile=/home/alpha/project-alpha/.env
+ExecStart=/home/alpha/project-alpha/.venv/bin/python main.py
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=append:/home/alpha/project-alpha/alpha.log
+StandardError=append:/home/alpha/project-alpha/alpha.log
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/alpha/project-alpha
+
+[Install]
+WantedBy=multi-user.target
